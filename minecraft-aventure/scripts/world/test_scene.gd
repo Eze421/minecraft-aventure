@@ -17,7 +17,6 @@ static var current: TestScene
 @export var debug_keys_enabled := false
 
 @onready var _player: CharacterBody3D = get_node_or_null("Player") as CharacterBody3D
-@onready var _area_nfc: Area3D = get_node_or_null("Area3D") as Area3D
 @onready var _shots_container: Node3D = get_node_or_null(shots_container_path) as Node3D
 
 
@@ -32,7 +31,6 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	_init_camera_reference()
-	_connect_area_triggers()
 
 
 ## Inicializa y enlaza la cámara cinemática.
@@ -52,15 +50,6 @@ func _init_camera_reference() -> void:
 			cinematic_camera.returned_to_follow.connect(_on_camera_returned_to_follow)
 	else:
 		push_warning("TestScene: No se encontró una CinematicCamera en la escena.")
-
-
-## Conecta eventos del mundo (como acercarse al altar NFC) para transiciones automáticas por código.
-func _connect_area_triggers() -> void:
-	if _area_nfc != null:
-		if not _area_nfc.body_entered.is_connected(_on_area_body_entered):
-			_area_nfc.body_entered.connect(_on_area_body_entered)
-		if not _area_nfc.body_exited.is_connected(_on_area_body_exited):
-			_area_nfc.body_exited.connect(_on_area_body_exited)
 
 
 # ------------------------------------------------------------------------------
@@ -145,18 +134,6 @@ func _find_shot(shot_name: String) -> CinematicShot:
 # ------------------------------------------------------------------------------
 # REACCIONES A EVENTOS DEL JUEGO
 # ------------------------------------------------------------------------------
-
-func _on_area_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		# Al entrar a la zona de NFC, la cámara cambia suavemente al encuadre NfcCloseup
-		switch_to_nfc_closeup()
-
-
-func _on_area_body_exited(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		# Al salir de la zona, la cámara vuelve suavemente al jugador
-		return_to_player()
-
 
 func _on_camera_shot_started(shot: CinematicShot) -> void:
 	print("[TestScene] Cámara cambió al encuadre: '%s'" % shot.name)

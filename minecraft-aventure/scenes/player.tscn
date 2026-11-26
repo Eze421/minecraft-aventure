@@ -1007,7 +1007,6 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody3D" unique_id=1438490901 groups=["player"]]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 collision_priority = 1.575
 script = ExtResource("1_3vyb7")
 

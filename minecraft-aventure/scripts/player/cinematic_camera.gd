@@ -70,10 +70,18 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if mouse_orbit_enabled and _is_following:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventKey and event.is_pressed() and event.keycode == KEY_ESCAPE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_viewport().warp_mouse(get_viewport().get_visible_rect().get_center())
 		return
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			return
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			if mouse_orbit_enabled and _is_following:
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			return
 	if event is InputEventMouseMotion:
 		if mouse_orbit_enabled and _is_following and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			_orbit_yaw -= event.relative.x * mouse_sensitivity
@@ -87,6 +95,7 @@ func _input(event: InputEvent) -> void:
 func play_shot(shot: CinematicShot, transition_override := -1.0) -> void:
 	if shot == null:
 		return
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_current_shot = shot
 	_is_following = false
 	_current_transition_duration = shot.get_transition_duration() if transition_override < 0.0 else transition_override
@@ -96,6 +105,7 @@ func play_shot(shot: CinematicShot, transition_override := -1.0) -> void:
 ## Vuelve al seguimiento de tercera persona del jugador.
 func return_to_follow() -> void:
 	var was_in_shot := not _is_following
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_is_following = true
 	_current_shot = null
 	if was_in_shot:
