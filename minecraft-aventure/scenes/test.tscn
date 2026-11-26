@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://bki5jxef8fria" path="res://scenes/components/cinematic_shot_close_up.tres" id="5_lpvoh"]
 [ext_resource type="Resource" path="res://scenes/components/cinematic_shot_wide.tres" id="5_wide"]
 [ext_resource type="Script" uid="uid://b4tfmhifvhrhx" path="res://scripts/world/test_scene.gd" id="6_test_scene"]
+[ext_resource type="PackedScene" uid="uid://badsm7rdhygni" path="res://assets/Items/items.glb" id="8_jcd4p"]
 
 [sub_resource type="GDScript" id="GDScript_jjgoa"]
 script/source = "extends Area3D
@@ -132,7 +133,10 @@ look_target_path = NodePath("../../Altar3")
 template = ExtResource("5_lpvoh")
 
 [node name="Player" parent="." unique_id=1438490901 instance=ExtResource("3_iyx0m")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 11.460733, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 3.2040768, 0)
+
+[node name="items" parent="." unique_id=271563639 instance=ExtResource("8_jcd4p")]
+transform = Transform3D(0.1, -4.371139e-09, -4.371139e-09, -4.371139e-09, -4.371139e-09, -0.1, 4.371139e-09, 0.1, -4.371139e-09, 1.132277, 6.453316, -11.0739975)
 
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area3D" to="Area3D" method="_on_body_exited"]
