@@ -1,57 +1,90 @@
-[gd_scene format=3 uid="uid://b2x8tehltdnds"]
+[gd_scene format=4 uid="uid://b2x8tehltdnds"]
 
 [ext_resource type="Script" uid="uid://b4ymu0aolvu1" path="res://scripts/nfc/nfc_crafting_table_3x3.gd" id="1_table"]
+[ext_resource type="Texture2D" uid="uid://dy6rc05ajvm8i" path="res://assets/blocks-blender/Blocks_crafting_table_top.png" id="2_sejd8"]
 
 [sub_resource type="BoxShape3D" id="TableAreaShape"]
-size = Vector3(5.5, 3.5, 10)
+size = Vector3(5.5, 4.42334, 10)
 
-[sub_resource type="StandardMaterial3D" id="TableMaterial"]
-albedo_color = Color(0.45, 0.28, 0.12, 1)
-roughness = 0.75
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8negt"]
+resource_name = "mesa de crafteo"
+cull_mode = 2
+albedo_texture = ExtResource("2_sejd8")
+roughness = 0.5
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="BoxMesh" id="TableMesh"]
-size = Vector3(4.2, 0.35, 4.2)
+[sub_resource type="ArrayMesh" id="ArrayMesh_eume8"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "mesa de crafteo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8j5ss"]
+resource_name = "Blocks_Cubo_002"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("VlXI/6iq5L+oqsj/VlXkv1ZV5L+oqv9/qKrkv1ZV/39WVf9/qKoaQKiq/39WVRpAVlUaQKiqNgCoqhpAVlU2AAQA/39WVRpAVlX/fwQAGkCoqv9/+v8aQPr//3+oqhpA"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_8negt"),
+"name": "mesa de crafteo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_eume8")
 
 [node name="NfcCraftingTable3x3" type="Area3D" unique_id=358865234 groups=["nfc_crafting_table"]]
 script = ExtResource("1_table")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=396543813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46166992, 2.25)
 shape = SubResource("TableAreaShape")
 
-[node name="TableTop" type="MeshInstance3D" parent="." unique_id=454591703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-material_override = SubResource("TableMaterial")
-mesh = SubResource("TableMesh")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=173878617]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.25, 0)
+mesh = SubResource("ArrayMesh_8j5ss")
 
 [node name="GridSlots" type="Node3D" parent="." unique_id=1573048721]
 
 [node name="Slot1" type="Marker3D" parent="GridSlots" unique_id=1899691112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.55, -1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 2.6978118, -1.25)
 
 [node name="Slot2" type="Marker3D" parent="GridSlots" unique_id=640706243]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6978118, -1.25)
 
 [node name="Slot3" type="Marker3D" parent="GridSlots" unique_id=911433283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.55, -1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 2.6978118, -1.25)
 
 [node name="Slot4" type="Marker3D" parent="GridSlots" unique_id=1524064344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 2.6978118, 0)
 
 [node name="Slot5" type="Marker3D" parent="GridSlots" unique_id=1287252925]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6978118, 0)
 
 [node name="Slot6" type="Marker3D" parent="GridSlots" unique_id=1340583573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 2.6978118, 0)
 
 [node name="Slot7" type="Marker3D" parent="GridSlots" unique_id=1933729423]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.55, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 2.6978118, 1.25)
 
 [node name="Slot8" type="Marker3D" parent="GridSlots" unique_id=1975921563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6978118, 1.25)
 
 [node name="Slot9" type="Marker3D" parent="GridSlots" unique_id=1289188902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.55, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 2.6978118, 1.25)
 
 [node name="CraftCamera" type="Camera3D" parent="." unique_id=1472462297]
 transform = Transform3D(0.57215405, -0.678822, 0.46026134, 0, 0.56119424, 0.82768416, -0.8201462, -0.4735628, 0.32108957, 5.440239, 9.949263, 4.9562902)

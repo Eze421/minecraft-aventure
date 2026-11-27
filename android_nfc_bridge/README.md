@@ -15,8 +15,8 @@ receptor HTTP de Godot. Las tarjetas no guardan ninguna IP ni URL.
 
 1. Ejecutá el juego Godot y anotá su dirección Wi-Fi, por ejemplo
    `http://192.168.100.48:8080/nfc`.
-2. Abrí la app **Puente NFC → Godot**, escribí esa dirección y tocá
-   **Guardar dirección**.
+2. Abrí la app **Puente NFC → Godot**, escribí esa dirección y configurá el
+   número de lector Android (1–9). Tocá **Guardar dirección**.
 3. Tocá **Leer tarjeta** y recién entonces acercá una tarjeta. La app mostrará
    el JSON leído y la respuesta de Godot, para que sea fácil detectar si el
    problema está en la tarjeta, la red o el juego.

@@ -23,7 +23,7 @@
 
 constexpr byte MAX_READER_COUNT = 9;
 // Actualmente hay dos lectores cableados. Cambiar a 3..9 al conectar cada uno.
-constexpr byte ACTIVE_READER_COUNT = 8;
+constexpr byte ACTIVE_READER_COUNT = 2;
 constexpr unsigned long REPEAT_DELAY_MS = 1200;
 
 struct ReaderConfig {
@@ -175,6 +175,15 @@ void setup() {
   for (byte index = 0; index < ACTIVE_READER_COUNT; index++) {
     readers[index].PCD_Init();
     delay(4);
+    const byte version = readers[index].PCD_ReadRegister(MFRC522::VersionReg);
+    Serial.print(F("[RC522] Lector "));
+    Serial.print(index + 1);
+    Serial.print(F(" version=0x"));
+    if (version < 0x10) Serial.print('0');
+    Serial.println(version, HEX);
+    if (version == 0x00 || version == 0xFF) {
+      Serial.println(F("[RC522] ERROR: RC522 no responde. Revisá 3.3V, GND, SDA/RST/SPI y cableado."));
+    }
   }
 
   Serial.print(F("[RC522] "));

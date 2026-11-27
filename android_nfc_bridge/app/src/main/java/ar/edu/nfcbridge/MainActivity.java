@@ -38,6 +38,7 @@ public class MainActivity extends android.app.Activity {
     private static final String DEFAULT_ENDPOINT = "http://192.168.100.48:8080/nfc";
     private NfcAdapter nfcAdapter;
     private EditText endpointInput;
+    private EditText readerInput;
     private EditText cardIdInput;
     private EditText cardNameInput;
     private EditText cardTypeInput;
@@ -104,11 +105,38 @@ public class MainActivity extends android.app.Activity {
         endpointInput.setText(getPreferences(MODE_PRIVATE).getString("endpoint", DEFAULT_ENDPOINT));
         layout.addView(endpointInput, new LinearLayout.LayoutParams(-1, -2));
 
+        TextView readerHint = new TextView(this);
+        readerHint.setText("Lector físico que representa este teléfono (1–9):");
+        readerHint.setPadding(0, pad / 2, 0, 0);
+        layout.addView(readerHint);
+
+        readerInput = new EditText(this);
+        readerInput.setSingleLine(true);
+        readerInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        readerInput.setHint("Número de lector, por ejemplo 1");
+        readerInput.setText(getPreferences(MODE_PRIVATE).getString("reader", "1"));
+        layout.addView(readerInput, new LinearLayout.LayoutParams(-1, -2));
+
         Button save = new Button(this);
         save.setText("Guardar dirección");
         save.setOnClickListener(v -> {
-            getPreferences(MODE_PRIVATE).edit().putString("endpoint", endpointInput.getText().toString().trim()).apply();
-            showStatus("Dirección guardada. Ya podés leer una tarjeta.");
+            String readerText = readerInput.getText().toString().trim();
+            int readerId;
+            try {
+                readerId = Integer.parseInt(readerText);
+            } catch (NumberFormatException error) {
+                showStatus("El lector debe ser un número entre 1 y 9.");
+                return;
+            }
+            if (readerId < 1 || readerId > 9) {
+                showStatus("El lector debe ser un número entre 1 y 9.");
+                return;
+            }
+            getPreferences(MODE_PRIVATE).edit()
+                    .putString("endpoint", endpointInput.getText().toString().trim())
+                    .putString("reader", String.valueOf(readerId))
+                    .apply();
+            showStatus("Dirección y lector guardados. Ya podés leer una tarjeta.");
         });
         layout.addView(save);
 
@@ -167,14 +195,6 @@ public class MainActivity extends android.app.Activity {
         payloadView.setPadding(0, pad, 0, 0);
         layout.addView(payloadView);
         setContentView(layout);
-    }
-
-    private EditText createInput(String hint, String value) {
-        EditText input = new EditText(this);
-        input.setSingleLine(true);
-        input.setHint(hint);
-        input.setText(value);
-        return input;
     }
 
     private void applyPreset(CardPreset preset) {
@@ -301,7 +321,8 @@ public class MainActivity extends android.app.Activity {
         }
         try {
             JSONObject data = new JSONObject(payload);
-            if (!data.has("v") || !data.has("id")) throw new Exception();
+            if (!data.has("v") || data.optInt("v", 0) != 1) throw new Exception();
+            if (!data.has("id") || data.optString("id", "").trim().isEmpty()) throw new Exception();
         } catch (Exception error) {
             showStatus("El texto NDEF debe ser JSON e incluir v e id.");
             return;
@@ -375,7 +396,9 @@ public class MainActivity extends android.app.Activity {
             for (NdefRecord record : message.getRecords()) {
                 if (record.getTnf() == NdefRecord.TNF_WELL_KNOWN && java.util.Arrays.equals(record.getType(), NdefRecord.RTD_TEXT)) {
                     byte[] bytes = record.getPayload();
+                    if (bytes.length < 1) continue;
                     int languageLength = bytes[0] & 0x3F;
+                    if (bytes.length <= languageLength) continue;
                     return new String(bytes, languageLength + 1, bytes.length - languageLength - 1, StandardCharsets.UTF_8);
                 }
             }
@@ -385,11 +408,28 @@ public class MainActivity extends android.app.Activity {
 
     private void sendToGodot(String json) {
         String endpoint = endpointInput.getText().toString().trim();
-        getPreferences(MODE_PRIVATE).edit().putString("endpoint", endpoint).apply();
+        int readerId;
+        try {
+            readerId = Integer.parseInt(readerInput.getText().toString().trim());
+        } catch (NumberFormatException error) {
+            showStatus("Configurá un lector válido entre 1 y 9.");
+            return;
+        }
+        if (readerId < 1 || readerId > 9) {
+            showStatus("Configurá un lector válido entre 1 y 9.");
+            return;
+        }
+        final int finalReaderId = readerId;
+        getPreferences(MODE_PRIVATE).edit()
+                .putString("endpoint", endpoint)
+                .putString("reader", String.valueOf(readerId))
+                .apply();
         network.execute(() -> {
             try {
                 String separator = endpoint.contains("?") ? "&" : "?";
-                HttpURLConnection connection = (HttpURLConnection) new java.net.URL(endpoint + separator + "d=" + URLEncoder.encode(json, "UTF-8")).openConnection();
+                String query = "reader=" + URLEncoder.encode(String.valueOf(finalReaderId), "UTF-8")
+                        + "&d=" + URLEncoder.encode(json, "UTF-8");
+                HttpURLConnection connection = (HttpURLConnection) new java.net.URL(endpoint + separator + query).openConnection();
                 connection.setConnectTimeout(3500);
                 connection.setReadTimeout(3500);
                 int code = connection.getResponseCode();
@@ -421,5 +461,13 @@ public class MainActivity extends android.app.Activity {
     @Override protected void onDestroy() {
         network.shutdown();
         super.onDestroy();
+    }
+
+    private EditText createInput(String hint, String value) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint(hint);
+        input.setText(value);
+        return input;
     }
 }

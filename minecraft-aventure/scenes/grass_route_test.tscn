@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://uwrk88eiabxc" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="MeshLibrary" uid="uid://b5r33bblnyd6f" path="res://tiles/Bloques.tres" id="2_xfrmj"]
 [ext_resource type="Script" uid="uid://dlqameng1tyvs" path="res://scripts/player/cinematic_shot.gd" id="3_shot"]
-[ext_resource type="PackedScene" path="res://scenes/components/nfc_crafting_table_3x3.tscn" id="4_crafting"]
+[ext_resource type="PackedScene" uid="uid://b2x8tehltdnds" path="res://scenes/components/nfc_crafting_table_3x3.tscn" id="4_crafting"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.35, 0.65, 0.95, 1)
@@ -54,6 +54,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1894474, 0.2, -4.8698335)
 [node name="Player" parent="." unique_id=1438490901 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3615112, 0, -1.3720456)
 patrol_enabled = true
+patrol_speed = 6.0
 patrol_route_path = NodePath("../PatrolRoute")
 patrol_loop = false
 
@@ -88,3 +89,4 @@ look_target_path = NodePath("../../PatrolRoute/Point4")
 
 [node name="CraftingTable" parent="." unique_id=1234567890 instance=ExtResource("4_crafting")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -5.214573, 0.58535767, -5.976658)
+"Receta/Receta asignada" = "mesa_crafteo"

@@ -43,5 +43,10 @@
 	"name": "Pico de hierro",
 	"type": "iron_pickaxe",
 	"description": "Herramienta para extraer piedra y minerales."
+  },
+  "CARD_010": {
+	"name": "Espada de hierro",
+	"type": "iron_sword",
+	"description": "Arma cuerpo a cuerpo fabricada con hierro y un palo."
   }
 }

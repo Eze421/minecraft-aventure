@@ -1,0 +1,29 @@
+{
+  "pico_hierro": {
+	"name": "Pico de hierro",
+	"result": "CARD_009",
+	"pattern": [
+	  "CARD_003", "CARD_003", "CARD_003",
+	  "", "CARD_005", "",
+	  "", "CARD_005", ""
+	]
+  },
+  "espada_hierro": {
+	"name": "Espada de hierro",
+	"result": "CARD_010",
+	"pattern": [
+	  "", "CARD_003", "",
+	  "", "CARD_003", "",
+	  "", "CARD_005", ""
+	]
+  },
+  "mesa_crafteo": {
+	"name": "Mesa de crafteo",
+	"result": "CARD_008",
+	"pattern": [
+	  "CARD_001", "CARD_001", "",
+	  "CARD_001", "CARD_001", "",
+	  "", "", ""
+	]
+  }
+}
